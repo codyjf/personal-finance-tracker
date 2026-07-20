@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+   <main id="app-container">
+
+    <!-- Signup Screen -->
+
+     <section id="signup-screen" class="auth-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Sign up to start securly tracking your finances</p>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="signup-username">Username</label>
+                <input type="text" id="signup-username" placeholder="Enter username" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Enter password" required autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+                <label for="signup-initial-balance">Starting Account Balance ($)</label>
+                <input type="number" id="signup-initial-balance" step="0.01" min="0.00" placeholder="Enter balance (e.g. 1000.00)" required />
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+        <p class="switch-prompt">
+            Already have an account? <button id="to-login-btn" class="btn-link">Log In</button>
+        </p>
+     </section>
+
+    <!-- Login Screen -->
+
+    <section id="login-screen" class="auth-card hidden">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Log in to access your tracker</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" placeholder="Enter username" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn-primary">Log In</button>
+        </form>
+        <p class="switch-prompt">
+            Don't have an account? <button id="to-signup-btn" class="btn-link">Sign Up</button>
+        </p>
+    </section>
+
+    <!-- Dashboard Screen -->
+
+    <section id="dashboard-screen" class="hidden">
+        <header class="dashboard-header">
+            <div>
+                <h1>Welcome, <span id="user-display-name">User</span>!</h1>
+                <p>Your Financial Overview</p>
+            </div>
+            <button id="logout-btn" class="btn-secondary">Log Out</button>
+        </header>
+
+        <!-- Key Financial Info -->
+        <div class="balance-grid">
+            <div class="balance-card">
+                <div class="balance-header">
+                    <h3>Available Balance</h3>
+                    <button id="edit-balance-btn" class="btn-edit" title="Edit balance">Edit</button>
+                </div>
+                <p class="amount" id="total-balance">$0.00</p>
+
+                <!-- Edit Form -->
+                <form id="edit-balance-form" class="edit-card hidden">
+                    <input type="number" id="new-balance-input" step="0.01" min="0.00" placeholder="Enter new balance" required />
+                    <button type="submit" class="btn-small">Save</button>
+                    <button type="button" id="cancel-balance-edit" class="btn-small btn-third">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Layout -->
+
+        <div class="dashboard-body">
+
+            <!-- Log a New Purchase -->
+
+            <div class="card">
+                <h3>Log a Purchase</h3>
+                <form id="purchase-form">
+                    <div class="form-group">
+                        <label for="purchase-amount">Amount ($)</label>
+                        <input type="number" id="purchase-amount" step="0.01" mi="0.01" placeholder="Enter amount (e.g. 50.00)" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="purchase-category">Category</label>
+                        <select id="purchase-category" required>
+                            <option value="" disabled selected>Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Textbooks/Materials">Textbooks/Materials</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Miscellaneous">Miscellaneous</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Purchase</button>
+                </form>
+            </div>
+
+            <!-- Category Spending Summary -->
+            <div class="card">
+                <h3>Spending Summary</h3>
+                <ul class="category-list">
+                    <li class="category-item">
+                        <span>Food</span>
+                        <span class="category-total" id="food-total">$0.00</span>
+                    </li>
+                    <li class="category-item">
+                        <span>Rent</span>
+                        <span class="category-total" id="rent-total">$0.00</span>
+                    </li>
+                    <li class="category-item">
+                        <span>Textbooks/Materials</span>
+                        <span class="category-total" id="textbooks-total">$0.00</span>
+                    </li>
+                    <li class="category-item">
+                        <span>Transportation</span>
+                        <span class="category-total" id="transportation-total">$0.00</span>
+                    </li>
+                    <li class="category-item">
+                        <span>Entertainment</span>
+                        <span class="category-total" id="entertainment-total">$0.00</span>
+                    </li>
+                    <li class="category-item">
+                        <span>Miscellaneous</span>
+                        <span class="category-total" id="miscellaneous-total">$0.00</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+   </main>
+   <script src="app.js"></script>
+</body>
+</html>
